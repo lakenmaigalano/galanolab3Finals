@@ -1,0 +1,30 @@
+<div class="container text-center mt-4">
+  <h1>{{ title() }}</h1>
+  <div class="gap-4">
+    <input type="text" [value]="date()" (input)="date.set($any($event.target).value)" placeholder="Date" class="form-control mb-3">
+
+    <input type="text" [value]="location()" (input)="location.set($any($event.target).value)" placeholder="Location" class="form-control mb-3">
+
+    <input type="text" [value]="incidentType()" (input)="incidentType.set($any($event.target).value)" placeholder="Incident Type" class="form-control mb-3">
+
+    <input type="text" [value]="damageLevel()" (input)="damageLevel.set($any($event.target).value)" placeholder="Damage Level" class="form-control mb-3">
+
+    <input type="text" [value]="remarks()" (input)="remarks.set($any($event.target).value)" placeholder="Remarks" class="form-control mb-3">
+
+    <button (click)="addRecord()" class="btn btn-primary mt-2">Add Record</button>
+    <hr>
+  </div>
+
+  <div *ngFor="let incident of IncidentReport" class="mt-3">
+
+    <input [value]="incident.date" (input)="incident.date = $any($event.target).value" class="form-control mb-2">
+    <input [value]="incident.location" (input)="incident.location = $any($event.target).value" class="form-control mb-2">
+    <input [value]="incident.incidentType" (input)="incident.incidentType = $any($event.target).value" class="form-control mb-2">
+    <input [value]="incident.damageLevel" (input)="incident.damageLevel = $any($event.target).value" class="form-control mb-2">
+    <input [value]="incident.remarks" (input)="incident.remarks = $any($event.target).value" class="form-control mb-2">
+
+
+    <button (click)="updateRecord(incident.id, incident.date, incident.location, incident.incidentType, incident.damageLevel, incident.remarks)" class="btn btn-warning mr-2">Update</button>
+    <button (click)="deleteRecord(incident.id)" class="btn btn-danger">Delete</button>
+  </div>
+</div>

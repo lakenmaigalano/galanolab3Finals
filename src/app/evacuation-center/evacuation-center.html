@@ -1,0 +1,42 @@
+
+<div class="container text-center mt-4">
+  <h1>{{ title() }}</h1>
+  <div class="gap-4">
+  
+    <input type="text" [value]="centerName()" 
+      (input)="centerName.set($any($event.target).value)" placeholder="Center Name" class="form-control mb-3">
+
+    <input type="text" [value]="barangay()" 
+      (input)="barangay.set($any($event.target).value)" placeholder="Barangay" class="form-control mb-3">
+
+    
+    <input type="number" [value]="capacity()" 
+      (input)="capacity.set($any($event.target).value)" placeholder="Capacity" class="form-control mb-3">
+  
+    <input type="number" [value]="currentPopulation()" 
+      (input)="currentPopulation.set($any($event.target).value)" placeholder="Current Population" class="form-control mb-3">
+
+
+    <input type="text" [value]="status()" 
+      (input)="status.set($any($event.target).value)" placeholder="Status" class="form-control mb-3">
+
+  
+    <button (click)="addRecord()" class="btn btn-primary mt-2">Add Record</button>
+    <hr>
+  </div>
+
+
+  <div *ngFor="let evac of evacuationCenter" class="mt-3">
+
+    <input [value]="evac.centerName" (input)="evac.centerName = $any($event.target).value" class="form-control mb-2">
+    <input [value]="evac.barangay" (input)="evac.barangay = $any($event.target).value" class="form-control mb-2">
+    <input [value]="evac.capacity" (input)="evac.capacity = $any($event.target).value" class="form-control mb-2">
+    <input [value]="evac.currentPopulation" (input)="evac.currentPopulation = $any($event.target).value" class="form-control mb-2">
+    <input [value]="evac.status" (input)="evac.status = $any($event.target).value" class="form-control mb-2">
+
+  
+    <button (click)="updateRecord(evac.id, evac.centerName, evac.barangay, evac.capacity, evac.currentPopulation, evac.status)" 
+      class="btn btn-warning mr-2">Update</button>
+    <button (click)="deleteRecord(evac.id)" class="btn btn-danger">Delete</button>
+  </div>
+</div>

@@ -1,9 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { EvacuationCenter } from "./evacuation-center/evacuation-center";
+import { ReliefDistribution } from "./relief-distribution/relief-distribution";
+import { IncidentReport } from "./incident-report/incident-report";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, EvacuationCenter, ReliefDistribution, IncidentReport],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
